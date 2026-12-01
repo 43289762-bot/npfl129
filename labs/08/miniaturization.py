@@ -111,14 +111,17 @@ def main(args: argparse.Namespace) -> Optional[npt.ArrayLike]:
             pickle.dump(model, model_file)
 
     else:
-        # Prediction mode
+    # Prediction mode
         test = Dataset(args.predict)
         with lzma.open(args.model_path, "rb") as model_file:
-            model = pickle.load(model_file)
-
-        X_test = test.data / 255.0
-        predictions = model.predict(X_test)
+            model, encoder = pickle.load(model_file)
+        X_test = test.data / 255.0ç
+        probs = model.predict_proba(X_test)ç
+        predictions = np.argmax(probs, axis=1)
         return predictions
+
+        
+        
 
 
 if __name__ == "__main__":
